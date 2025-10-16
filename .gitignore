@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node and build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python cache and environment files everywhere
+**/__pycache__/
+*.pyc
+.env
+
+# Backend env and caches (if needed explicitly)
+Backend/.env
+
+# Frontend caches & env
+frontend/node_modules/
+frontend/dist/
+
+# Secrets or sensitive files
+*.secret

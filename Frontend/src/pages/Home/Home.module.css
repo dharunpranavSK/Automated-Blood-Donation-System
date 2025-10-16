@@ -1,0 +1,167 @@
+.langmenu {
+  padding: 5px;
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-behavior: smooth;
+  background-color: #333;
+}
+
+.langmenu a {
+  padding: 14px 16px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 5px;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.langmenu a:hover {
+  background-color: #777;
+}
+
+.homeHeaderimg {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+   url("../../assets/blood_bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  display: flex; /* enable flexbox */
+  flex-direction: column; /* stack items vertically */
+  justify-content: center; /* center vertically */
+  align-items: center; /* center horizontally */
+  position: relative; /* so float won't break layout */
+}
+.headerquote p {
+  color: white; /* text visible on dark bg */
+  text-shadow: 2px 2px 5px black; /* optional: better contrast */
+  font-size: clamp(12px, 2vw, 32px);
+  font-weight: bold;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.signin_signup_btn button {
+  margin: 10px;
+  background-color: #fff;
+  border-radius: clamp(5px, 3vw, 20px);
+  font-size: clamp(14px, 2vw, 24px); /* resizes smoothly */
+  padding: clamp(5px, 1vw, 12px) clamp(10px, 2vw, 24px); /* top/bottom , left/right */
+  cursor: pointer;
+  min-width: clamp(80px, 15vw, 150px);
+  border: none;
+  transition: all 0.3s ease-in-out; /* smooth effect */
+}
+
+.signin_signup_btn button:hover {
+  background-color: red;
+  transform: scale(1.09);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* optional for depth */
+}
+
+.aboutus {
+  margin: 20px;
+}
+
+.aboutus h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.aboutusContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.features {
+  background: #e7a8a8;
+  padding: 15px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.features h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.features:hover {
+  box-shadow: 0 0 10px 2px #ff0000;
+  transform: scale(1.05);
+}
+
+/* Warning Note */
+.warningNote {
+  color: rgb(190, 6, 6);
+  font-weight: bold;
+}
+
+.footer {
+  background-color: #000;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.feedback h3,
+.contact h3 {
+  margin-bottom: 15px;
+}
+
+.feedback form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.feedback input,
+.feedback textarea {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+}
+
+.feedback button {
+  padding: 8px 16px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.feedback button:hover {
+  background: darkred;
+  transform: scale(1.05);
+}
+
+.contact {
+  margin-top: 30px;
+}
+
+.socialIcons {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 24px;
+}
+
+.socialIcons a {
+  color: white;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.socialIcons a:hover {
+  color: red;
+  transform: scale(1.2);
+}

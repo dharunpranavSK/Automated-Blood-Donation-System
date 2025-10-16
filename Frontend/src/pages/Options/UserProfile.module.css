@@ -1,0 +1,74 @@
+/* Container for the profile section */
+.profileContainer {
+  padding: clamp(20px, 4vw, 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #f0f4ff, #ffffff);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #1f2937; /* dark gray */
+}
+
+/* Header */
+.profileContainer h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: clamp(20px, 3vw, 40px);
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+}
+
+/* Profile section layout */
+.profileCard {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(12px, 2vw, 24px);
+  width: clamp(320px, 90%, 700px);
+  padding: clamp(20px, 4vw, 40px);
+  background-color: #ffffff;
+  border-radius: clamp(10px, 2vw, 20px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover subtle effect */
+.profileCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Row styling */
+.row {
+  display: contents; /* grid will handle layout */
+}
+
+.row strong {
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: #111827;
+}
+
+.row span {
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: #4b5563;
+  word-break: break-word;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 600px) {
+  .profileCard {
+    grid-template-columns: 1fr;
+    gap: clamp(8px, 2vw, 16px);
+  }
+
+  .row strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .row span {
+    display: block;
+  }
+}

@@ -1,0 +1,222 @@
+/* ================== Layout ================== */
+.mainLayout {
+  display: block;              /* no flex needed when sidebar is fixed */
+  background: #f9fafb;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+/* Sidebar (fixed) */
+.sidebar {
+  width: 240px;                /* adjust if your sidebar is wider/narrower */
+  min-height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e5e5e5;
+  padding: 20px 10px;
+  position: fixed;             /* ✅ keeps it pinned on the left */
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Right container is pushed to the right */
+.rightContainer {
+  margin-left: 240px;          /* ✅ start after sidebar ends */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Dashboard container holds the page content */
+.dashboardContainer {
+  flex: 1;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ================== Cards Grid ================== */
+.cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  position: relative;
+}
+
+/* ================== Card ================== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 25px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Card header */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cardHeader h2 {
+  font-size: 22px;
+  color: #1f2937;
+  margin: 0;
+}
+
+.cardHeader .location {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Card body */
+.cardBody p {
+  font-size: 14px;
+  color: #374151;
+  margin: 4px 0;
+}
+
+/* ================== Detail Card ================== */
+.detailCard {
+  background: #fefefe;
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  max-width: 700px;
+  width: 95%;
+  margin: auto;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.detailTitle {
+  font-size: 28px;
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Detail items grid */
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 30px;
+}
+
+.detailGrid div {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* ================== Back Button ================== */
+.backBtn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.backBtn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* ================== Animations ================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 1024px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .rightContainer {
+    margin-left: 0;           /* ✅ sidebar collapses, content takes full width */
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .cardHeader h2 {
+    font-size: 20px;
+  }
+
+  .cardHeader .location {
+    font-size: 12px;
+  }
+
+  .cardBody p {
+    font-size: 13px;
+  }
+
+  .detailTitle {
+    font-size: 24px;
+  }
+
+  .detailGrid div {
+    font-size: 15px;
+  }
+
+  .backBtn {
+    padding: 8px 18px;
+  }
+}
+
+
+
+.searchContainer {
+  width: 100%;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.searchInput {
+  width: 90%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.searchInput:focus {
+  border-color: #007bff;
+}
